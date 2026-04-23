@@ -1,29 +1,17 @@
-public class PassengerBogieSorter {
+import java.util.Arrays;
 
-    public static void bubbleSort(int[] capacities) {
-        int n = capacities.length;
+public class BogieNameSorter {
 
-        for (int i = 0; i < n - 1; i++) {
-            for (int j = 0; j < n - i - 1; j++) {
-
-                if (capacities[j] > capacities[j + 1]) {
-                    // swap
-                    int temp = capacities[j];
-                    capacities[j] = capacities[j + 1];
-                    capacities[j + 1] = temp;
-                }
-            }
-        }
+    public static void sortBogieNames(String[] bogies) {
+        Arrays.sort(bogies);
     }
 
     public static void main(String[] args) {
-        int[] capacities = {72, 56, 24, 70, 60};
+        String[] bogies = {"Sleeper", "AC Chair", "First Class", "General", "Luxury"};
 
-        bubbleSort(capacities);
+        sortBogieNames(bogies);
 
-        System.out.println("Sorted Capacities:");
-        for (int c : capacities) {
-            System.out.print(c + " ");
-        }
+        System.out.println("Sorted Bogie Names:");
+        System.out.println(Arrays.toString(bogies));
     }
 }
